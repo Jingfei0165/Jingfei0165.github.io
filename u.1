@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+curl -sSL -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/octet-stream" "https://api.github.com/repos/Jingfei0165/Jingfei0165.github.io/releases/assets/927168188" -o assets/CV_Jingfei_Wang.pdf
+git config user.name "Jingfei Wang"
+git config user.email "wjf2104296@mail.ustc.edu.cn"
+git add assets/CV_Jingfei_Wang.pdf
+git commit -m "CV header: link text 'Personal Website'"
+git push
+git rm -f u.1 .github/workflows/cv.yml
+git commit -m "Remove temporary CV update helper"
+git push
