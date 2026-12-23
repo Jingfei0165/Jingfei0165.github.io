@@ -7,7 +7,7 @@ p.write_text(s, encoding="utf-8")
 EOF
 git config user.name "Jingfei Wang"
 git config user.email "wjf2104296@mail.ustc.edu.cn"
-git commit -am "Link co-authors on the research page"
+git add research/index.html && git commit -m "Link co-authors on the research page"
 git push
 git rm -f u.* .github/workflows/apply.yml
 git commit -m "Remove temporary update helper"
