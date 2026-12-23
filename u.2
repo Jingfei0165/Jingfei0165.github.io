@@ -1,6 +1,11 @@
-96@mail.ustc.edu.cn"
+' not in s:
+    s = s.replace(anchor, anchor + line, 1)
+    p.write_text(s, encoding="utf-8")
+EOF
+git config user.name "Jingfei Wang"
+git config user.email "wjf2104296@mail.ustc.edu.cn"
 git add -A
-git commit -m "Mark recursive utility preprint arXiv:2612.36407 as submitted; update CV"
+git commit -m "Add recursive utility preprint arXiv:2612.36407 (submitted); update CV"
 git push
 git rm -f u.* _test_dsh.txt .github/workflows/apply.yml
 git commit -m "Remove temporary update helper"
