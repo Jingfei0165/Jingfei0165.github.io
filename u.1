@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+curl -sSL -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/octet-stream" "https://api.github.com/repos/Jingfei0165/Jingfei0165.github.io/releases/assets/926335609" -o assets/CV_Jingfei_Wang.pdf
+python3 - <<'EOF'
+from pathlib import Path
+p = Path("research/index.html")
+s = p.read_text(encoding="utf-8")
+old = '(with Lijun Bo and Yijie Huang) Preprint, 2026. [<a href="https://arxiv.org/abs/2612.36407">ArXiv</a>]'
+new = '(with Lijun Bo and Yijie Huang) Submitted, 2026. [<a href="https://arxiv.org/abs/2612.36407">ArXiv</a>]'
+assert old in s
+p.write_text(s.replace(old, new), encoding="utf-8")
+EOF
+git config user.name "Jingfei Wang"
+git config user.email "wjf21042
