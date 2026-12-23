@@ -5,10 +5,7 @@ python3 - <<'EOF'
 from pathlib import Path
 p = Path("research/index.html")
 s = p.read_text(encoding="utf-8")
-old = '(with Lijun Bo and Yijie Huang) Preprint, 2026. [<a href="https://arxiv.org/abs/2612.36407">ArXiv</a>]'
-new = '(with Lijun Bo and Yijie Huang) Submitted, 2026. [<a href="https://arxiv.org/abs/2612.36407">ArXiv</a>]'
-assert old in s
-p.write_text(s.replace(old, new), encoding="utf-8")
-EOF
-git config user.name "Jingfei Wang"
-git config user.email "wjf21042
+anchor = '<h1 id="preprints">Preprints</h1>'
+line = '\n<p><strong>[9]</strong> <a href="https://arxiv.org/abs/2612.36407">Data-driven policy gradient learning for continuous-time stochastic control under recursive utility.</a> (with Lijun Bo and Yijie Huang) Submitted, 2026. [<a href="https://arxiv.org/abs/2612.36407">ArXiv</a>]</p>'
+assert anchor in s
+if '[9]
