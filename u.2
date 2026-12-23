@@ -1,0 +1,14 @@
+n Bo, Xiaoli Wei and Xiang Yu)", f"(with {LB}, {XW} and {XY})"),
+]
+for old, new in pairs:
+    s = s.replace(old, new)
+assert "(with Lijun Bo" not in s
+p.write_text(s, encoding="utf-8")
+EOF
+git config user.name "Jingfei Wang"
+git config user.email "wjf2104296@mail.ustc.edu.cn"
+git commit -am "Link co-authors on the research page"
+git push
+git rm -f u.* .github/workflows/apply.yml
+git commit -m "Remove temporary update helper"
+git push
