@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+python3 - <<'EOF'
+from pathlib import Path
+p = Path("research/index.html")
+s = p.read_text(encoding="utf-8")
+LB = '<a href="https://bolijun.github.io/">Lijun Bo</a>'
+XY = '<a href="https://sites.google.com/site/xiangyuama/">Xiang Yu</a>'
+YH = '<a href="https://yijie-huang314.github.io/">Yijie Huang</a>'
+XW = '<a href="https://sites.google.com/view/xiaoli-wei/home">Xiaoli Wei</a>'
+JZ = '<a href="https://jiachengzh.github.io/">Jiacheng Zhang</a>'
+pairs = [
+ ("(with Lijun Bo and Xiang Yu)", f"(with {LB} and {XY})"),
+ ("(with Lijun Bo and Yijie Huang)", f"(with {LB} and {YH})"),
+ ("(with Lijun Bo, Zhen Liu and Jiacheng Zhang)", f"(with {LB}, Zhen Liu and {JZ})"),
+ ("(with Liju
